@@ -1,0 +1,19 @@
+{
+    "$schema": "https://images.onerom.org/configs/schema.json",
+    "version": 1,
+    "name": "HDB-DOS for One ROM",
+    "description": "HDB-DOS for One ROM, One ROM on a cartridge board answering CTS*, for onerom-sim",
+    "chip_sets": [
+        {
+            "type": "single",
+            "chips": [
+                {
+                    "description": "HDB-DOS for One ROM, DriveWire over the ROM bus",
+                    "file": "/home/athing/toolshed/hdbdos/hdbonerom.rom",
+                    "type": "27128",
+                    "size_handling": "duplicate"
+                }
+            ]
+        }
+    ]
+}

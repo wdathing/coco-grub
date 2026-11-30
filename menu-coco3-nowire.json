@@ -1,0 +1,19 @@
+{
+    "machine": "coco3-nowire",
+    "board": "fire-28-d",
+    "entries": [
+        {
+            "name": "CoCo 3 BASIC",
+            "socket": "roms/coco3.rom"
+        },
+        {
+            "name": "HDB-DOS (Becker, FujiNet)",
+            "socket": "roms/coco3.rom",
+            "dos": "roms/hdbdw3bc3.rom"
+        },
+        {
+            "name": "Boot cartridge",
+            "socket": "roms/coco3.rom"
+        }
+    ]
+}

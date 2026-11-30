@@ -1,0 +1,38 @@
+{
+    "machine": "coco3",
+    "board": "fire-28-d",
+    "entries": [
+        {
+            "name": "CoCo 3 BASIC",
+            "socket": "roms/coco3.rom"
+        },
+        {
+            "name": "HDB-DOS (Becker, FujiNet)",
+            "socket": "roms/coco3.rom",
+            "cartridge": "roms/hdbdw3bc3.rom",
+            "becker": true
+        },
+        {
+            "name": "FujiDOS (Becker, FujiNet)",
+            "socket": "roms/coco3.rom",
+            "cartridge": "roms/fujidos.rom",
+            "becker": true
+        },
+        {
+            "name": "NitrOS-9 (Becker, FujiNet)",
+            "socket": "roms/coco3.rom",
+            "cartridge": "roms/dw3dos-cc3-fujiboot.rom",
+            "becker": true
+        },
+        {
+            "name": "Diagnostics (cocodiag)",
+            "socket": "roms/coco3.rom",
+            "cartridge": "roms/cocodiag.rom",
+            "start": "C000"
+        },
+        {
+            "name": "Boot cartridge",
+            "socket": "roms/coco3.rom"
+        }
+    ]
+}

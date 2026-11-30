@@ -27,7 +27,18 @@ one is a deliberate edit here.
   pointing at the instructions they replace.
 
 The Tandy ROMs, roms/coco2rom-from-FF70.bin and roms/disk11.rom, come from a
-ROM dump and aren't fetched.  Nor is roms/dosplus5-becker.rom: DOSplus 5 with
+ROM dump and aren't fetched.  Nor are the CoCo 3 menu's disk ROMs, each built
+from a local checkout: roms/hdbdw3bc3.rom from toolshed's hdbdos,
+roms/fujidos.rom from fujidos-coco, and roms/dw3dos-cc3-fujiboot.rom,
+toolshed's DriveWire boot loader (public domain) as a CoCo 3 disk ROM on a
+Becker port, having the FujiNet mount /NITROS9.DSK from its SD card in slot 1
+first (FUJIBOOT, in the wdathing toolshed fork):
+
+    lwasm -r --pragma=condundefzero -I toolshed/dwdos \\
+          -o roms/dw3dos-cc3-fujiboot.rom toolshed/dwdos/dw3dos.asm \\
+          -DCoCo=3 -DDISKROM=1 -DBECKER=1 -DFUJIBOOT=1
+
+Nor is roms/dosplus5-becker.rom: DOSplus 5 with
 the DW42 extender's Becker driver, build/DP50PSR-BCK.rom from
 dragon_dosplus5_extender's "./build.py becker".
 """

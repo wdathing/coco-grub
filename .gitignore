@@ -3,3 +3,5 @@
 *.rom
 *.bin
 /third_party/
+__pycache__/
+*.so

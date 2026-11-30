@@ -81,6 +81,55 @@ a cartridge fitted - shows `-` in place of its number.
 
 **To do:** a timer that boots a configurable entry if no key is pressed.
 
+## CoCo 3
+
+`menu-coco3.json` is the CoCo 3's menu, built with `--menu menu-coco3.json`.
+One ROM replaces the CoCo 3's single 32K ROM, selected on pin 20. It is wired
+as on a CoCo 2:
+
+- X1 to CTS\*, cartridge connector pin 32.
+- X2 to SCS\*, pin 36.
+- R/W to the socket's pin 22. The board ties pin 22 low, so the pin is lifted
+  out of the socket first.
+
+CoCo 3 BASIC copies a cartridge's first 8K into RAM at start-up, and a 16K
+DOS such as FujiDOS reads its upper half over CTS\* afterwards. On a 512K
+machine it copies that half into RAM too; on a smaller one it runs it from
+the cartridge. The X1 chip is a 27128, mirrored across the 27256 socket's
+A14 as a 16K cartridge appears. The status line adds the GIME: 1986, 1987,
+GIME-X or GIME-Z.
+
+| Key | Entry | Notes |
+| --- | --- | --- |
+| 1 | CoCo 3 BASIC | |
+| 2 | HDB-DOS (Becker, FujiNet) | toolshed's hdbdw3bc3 on X1, One ROM's Becker port on X2. |
+| 3 | FujiDOS (Becker, FujiNet) | fujidos-coco's Becker build, on X1 and X2 as HDB-DOS is. |
+| 4 | NitrOS-9 (Becker, FujiNet) | toolshed's dw3dos, built to have the FujiNet mount `/NITROS9.DSK` from its SD card in slot 1, then boot it: a NitrOS-9 disk built with its Becker DriveWire modules. The FujiNet keeps that slot afterwards. |
+| 5 | Diagnostics (cocodiag) | The CoCo 2 menu's cocodiag, which detects a CoCo 3 and tests its MMU and RAM too. |
+| 6 | Boot cartridge | CoCo 3 BASIC, which starts whatever is in the cartridge slot. |
+
+The CoCo 2 menu's Becker and SSID link tests stay off this menu: they rely on
+the screen Color BASIC leaves set up, and on a CoCo 3 they show garbage.
+
+### Without the wires
+
+`menu-coco3-nowire.json`, machine `coco3-nowire`, is for a CoCo 3 with nothing
+wired to One ROM's X pins. Its boot slot is the menu's chip alone, so no entry
+puts a ROM on the cartridge select, and whatever is in the cartridge slot keeps
+CTS\* and SCS\* to itself. Its HDB-DOS talks to the FujiNet cartridge's own
+Becker port.
+
+CoCo 3 BASIC only takes a disk ROM from the cartridge port, where this One ROM
+isn't. An entry with a `"dos"` loads an 8K one in two steps:
+
+1. The plugin stages the DOS in the socket, and the menu copies it into RAM
+   block $30.
+2. The plugin loads a CoCo 3 BASIC that `build.py` patched to copy its DOS from
+   that block, where stock BASIC copies it from a cartridge.
+
+BASIC then sets the DOS up as it would one in a cartridge. It ignores any DOS
+in the cartridge slot.
+
 ## Booting and RESET
 
 The CoCo fetches its reset vector from $FFFE, which the SAM maps to $BFFE, the

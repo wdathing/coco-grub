@@ -1,0 +1,18 @@
+{
+    "$schema": "https://images.onerom.org/configs/schema.json",
+    "version": 1,
+    "name": "DOSplus 5 for One ROM",
+    "description": "DOSplus 5.0 with the DW42 extender, One ROM on a Dragon cartridge board answering CTS*, for onerom-sim",
+    "chip_sets": [
+        {
+            "type": "single",
+            "chips": [
+                {
+                    "description": "DOSplus 5.0 and the DW42 extender, DriveWire over the ROM bus",
+                    "file": "/home/athing/Workspace/dragon_dosplus5_extender/build/DP50PSR-ONE.rom",
+                    "type": "27128"
+                }
+            ]
+        }
+    ]
+}
